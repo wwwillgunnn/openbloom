@@ -3,7 +3,7 @@
   import { cn } from '$lib/utils'
 
   type Props = {
-    variant?: 'primary' | 'secondary' | 'quiet' | 'bloom'
+    variant?: 'primary' | 'secondary' | 'quiet' | 'bloom' | 'outline' | 'white'
     class?: string
     type?: 'button' | 'submit' | 'reset'
     onclick?: () => void
@@ -28,6 +28,10 @@
       'text-rose-ink/80 bg-white/70 border border-rose-ink/12 min-w-[92px]',
     bloom:
       'text-[#E7ECE8] bg-[#0B1411] border border-line shadow-none hover:text-white hover:border-rose-soft hover:bg-gradient-to-r hover:from-rose-soft hover:to-rose-deep hover:shadow-[0_0_24px_rgba(169,79,110,0.24)]',
+    outline:
+      'text-white bg-transparent border border-white/90 shadow-none hover:bg-white/10',
+    white:
+      'text-ink bg-white border border-white shadow-[0_12px_24px_rgba(0,0,0,0.14)] hover:bg-white/90',
   }
 </script>
 

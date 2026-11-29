@@ -9,8 +9,9 @@
   --color-ink-soft: #60706c;
   --color-heading: #0d1815;
   --color-line: rgba(38, 66, 56, 0.18);
-  --color-accent: #b8ff5a;
-  --color-accent-secondary: #7c5cff;
+  --color-accent: #e5383b;
+  --color-accent-secondary: #ff6b6b;
+  --color-accent-soft: #fde8e8;
 
   --color-rose: #c94f6e;
   --color-rose-soft: #df7c9f;
@@ -90,26 +91,26 @@
 }
 
 .greenhouse {
-  --color-page: #070c0a;
-  --color-canvas: #070c0a;
-  --color-surface: #0b1411;
-  --color-surface-strong: #0b1411;
-  --color-ink: #e7ece8;
-  --color-ink-soft: #78847e;
-  --color-heading: #e7ece8;
-  --color-line: #1d3028;
-  --color-cream: #e7ece8;
-  --color-cream-muted: #78847e;
-  --color-line-dark: #1d3028;
-  --color-dock: #0b1411;
-  --color-dock-line: #1d3028;
-  --color-dock-tooltip: #0b1411;
-  --shadow: 0 24px 70px rgba(0, 0, 0, 0.34);
+  --color-page: #ffffff;
+  --color-canvas: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-strong: #ffffff;
+  --color-ink: #1c1517;
+  --color-ink-soft: #7d6f72;
+  --color-heading: #120c0e;
+  --color-line: rgba(28, 21, 23, 0.1);
+  --color-cream: #1c1517;
+  --color-cream-muted: #7d6f72;
+  --color-line-dark: rgba(28, 21, 23, 0.1);
+  --color-dock: #ffffff;
+  --color-dock-line: rgba(28, 21, 23, 0.12);
+  --color-dock-tooltip: #1c1517;
+  --shadow: 0 10px 40px rgba(28, 21, 23, 0.08);
   color: var(--color-ink);
 }
 
 .greenhouse :is(button, input):focus-visible {
-  outline-color: color-mix(in oklab, var(--color-accent) 56%, transparent);
+  outline-color: color-mix(in oklab, var(--color-accent) 55%, transparent);
 }
 
 * {
@@ -245,27 +246,27 @@ input:focus-visible {
 
 @utility camera-state-bg {
   background-image:
-    linear-gradient(180deg, rgba(19, 33, 29, 0.42), rgba(19, 33, 29, 0.78)),
-    radial-gradient(
-      circle at 50% 35%,
-      rgba(141, 185, 140, 0.32),
-      transparent 34%
-    );
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.55),
+      rgba(250, 243, 243, 0.92)
+    ),
+    radial-gradient(circle at 50% 35%, rgba(229, 56, 59, 0.1), transparent 40%);
 }
 
 @utility preview-stage-bg {
   background-image:
     radial-gradient(
-      ellipse at 50% 70%,
-      rgba(184, 255, 90, 0.1),
-      transparent 32%
+      ellipse at 50% 72%,
+      rgba(229, 56, 59, 0.12),
+      transparent 38%
     ),
     radial-gradient(
-      ellipse at 52% 63%,
-      rgba(124, 92, 255, 0.12),
-      transparent 42%
+      ellipse at 50% 40%,
+      rgba(255, 107, 107, 0.08),
+      transparent 50%
     ),
-    linear-gradient(180deg, #080d0b 0%, #0a110e 56%, #101913 100%);
+    linear-gradient(180deg, #ffffff 0%, #fff7f7 60%, #fdeeee 100%);
 }
 
 @utility sky-bg {
@@ -309,9 +310,9 @@ input:focus-visible {
   width: var(--particle-size);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: #e8eee9;
-  box-shadow: 0 0 9px rgba(184, 255, 90, 0.75);
-  opacity: 0.5;
+  background: #e5383b;
+  box-shadow: 0 0 9px rgba(229, 56, 59, 0.45);
+  opacity: 0.4;
   animation: particle-drift var(--particle-duration) ease-in-out
     var(--particle-delay) infinite;
 }
@@ -333,8 +334,8 @@ input:focus-visible {
   left: 50%;
   content: "";
   border-radius: 999px;
-  background: #e8eee9;
-  box-shadow: 0 0 8px rgba(184, 255, 90, 0.8);
+  background: #e5383b;
+  box-shadow: 0 0 8px rgba(229, 56, 59, 0.5);
   transform: translate(-50%, -50%);
 }
 

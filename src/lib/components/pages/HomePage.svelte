@@ -1,6 +1,5 @@
 <script lang="ts">
-  import pinkRoseBg from '../../../assets/pink-rose_bg.mp4'
-  import SplitText from '$lib/components/svelte-bits/SplitText.svelte'
+  import { onMount } from 'svelte'
   import Button from '$lib/components/ui/Button.svelte'
 
   type Props = {
@@ -9,39 +8,62 @@
   }
 
   let { onOpenGarden, onOpenDesigner }: Props = $props()
+
+  const frameModules = import.meta.glob('../../../assets/animation/*.png', {
+    eager: true,
+    query: '?url',
+    import: 'default',
+  }) as Record<string, string>
+
+  const frames = Object.entries(frameModules)
+    .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
+    .map(([, url]) => url)
+
+  let frameIndex = $state(0)
+
+  onMount(() => {
+    for (const frame of frames) {
+      const image = new Image()
+      image.src = frame
+    }
+
+    let previousTime = performance.now()
+    const frameDuration = 1000 / 24
+
+    const interval = setInterval(() => {
+      const now = performance.now()
+      if (now - previousTime >= frameDuration) {
+        previousTime = now
+        frameIndex = (frameIndex + 1) % frames.length
+      }
+    }, frameDuration)
+
+    return () => clearInterval(interval)
+  })
 </script>
 
 <section
-  class="relative grid min-h-svh w-full place-items-center overflow-hidden py-16"
+  class="relative min-h-svh w-full overflow-hidden"
   aria-labelledby="welcome-title"
 >
-  <video
+  <img
     class="absolute inset-0 z-0 h-full w-full object-cover"
-    autoplay
-    muted
-    loop
-    playsinline
-    preload="auto"
+    src={frames[frameIndex]}
+    alt=""
     aria-hidden="true"
-    src={pinkRoseBg}
-  ></video>
-  <div class="hero-overlay-bg absolute inset-0 z-10 pointer-events-none" aria-hidden="true"></div>
-
-  <div class="relative z-20 flex flex-col items-center px-6 text-center perspective-[800px]">
-    <SplitText
-      text="OPENBLOOM"
-      tag="h1"
-      splitType="chars"
-      delay={70}
-      duration={1.2}
-      from={{ opacity: 0, y: 70, rotateX: -24 }}
-      to={{ opacity: 1, y: 0, rotateX: 0 }}
-      class="text-white text-[clamp(3.2rem,15vw,12rem)] leading-none font-black tracking-tight m-0 [text-shadow:0_2px_4px_rgba(0,0,0,0.22),0_10px_32px_rgba(0,0,0,0.18)]"
-    />
-
-    <div class="mt-14 flex flex-wrap items-center justify-center gap-4">
-      <Button onclick={onOpenGarden}>View Garden</Button>
-      <Button variant="secondary" onclick={onOpenDesigner}>Make Flower</Button>
-    </div>
+  />
+  <div class="absolute bottom-80 left-1/2 z-20 flex flex-wrap items-center justify-center gap-4 -translate-x-1/2">
+    <Button
+      class="border border-white/90 bg-transparent text-white shadow-none backdrop-blur-sm hover:-translate-y-0.5 hover:bg-white/10 hover:shadow-none"
+      onclick={onOpenGarden}
+    >
+      View Garden
+    </Button>
+    <Button
+      class="border border-white bg-white text-ink shadow-[0_12px_24px_rgba(0,0,0,0.14)] hover:-translate-y-0.5 hover:bg-white/90"
+      onclick={onOpenDesigner}
+    >
+      Make Flower
+    </Button>
   </div>
 </section>

@@ -77,8 +77,7 @@
 :root {
   --shadow: 0 24px 70px rgba(33, 46, 39, 0.22);
   --soft-shadow: 0 14px 34px rgba(33, 46, 39, 0.16);
-  --font-body:
-    Inter, ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-body: Inter, ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
 
   color: var(--color-ink);
   background: var(--color-canvas);
@@ -158,26 +157,14 @@ input:focus-visible {
 
 @utility horizon-bg {
   background-image:
-    radial-gradient(
-      ellipse at center,
-      rgba(255, 250, 226, 0.72),
-      rgba(255, 250, 226, 0) 62%
-    ),
+    radial-gradient(ellipse at center, rgba(255, 250, 226, 0.72), rgba(255, 250, 226, 0) 62%),
     linear-gradient(90deg, rgba(125, 171, 137, 0.12), rgba(189, 226, 240, 0.18));
 }
 
 @utility bed-bg {
   background-image:
-    radial-gradient(
-      ellipse at 24% 44%,
-      rgba(229, 185, 79, 0.2) 0 8%,
-      transparent 28%
-    ),
-    radial-gradient(
-      ellipse at 72% 48%,
-      rgba(233, 107, 88, 0.16) 0 9%,
-      transparent 30%
-    ),
+    radial-gradient(ellipse at 24% 44%, rgba(229, 185, 79, 0.2) 0 8%, transparent 28%),
+    radial-gradient(ellipse at 72% 48%, rgba(233, 107, 88, 0.16) 0 9%, transparent 30%),
     linear-gradient(
       180deg,
       rgba(107, 147, 86, 0.78),
@@ -208,12 +195,7 @@ input:focus-visible {
 }
 
 @utility stem-bg {
-  background-image: linear-gradient(
-    90deg,
-    #235b43 0%,
-    #74b870 48%,
-    #1e4e38 100%
-  );
+  background-image: linear-gradient(90deg, #235b43 0%, #74b870 48%, #1e4e38 100%);
 }
 
 @utility leaf-bg {
@@ -222,11 +204,7 @@ input:focus-visible {
 
 @utility petal-bg {
   background-image:
-    radial-gradient(
-      circle at 36% 24%,
-      rgba(255, 255, 255, 0.68),
-      transparent 26%
-    ),
+    radial-gradient(circle at 36% 24%, rgba(255, 255, 255, 0.68), transparent 26%),
     linear-gradient(
       150deg,
       hsl(var(--petal-hue) 88% 82%),
@@ -236,61 +214,32 @@ input:focus-visible {
 }
 
 @utility core-bg {
-  background-image: radial-gradient(
-    circle at 34% 34%,
-    #ffe589,
-    #e7a940 48%,
-    #916333 100%
-  );
+  background-image: radial-gradient(circle at 34% 34%, #ffe589, #e7a940 48%, #916333 100%);
 }
 
 @utility camera-state-bg {
   background-image:
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.55),
-      rgba(250, 243, 243, 0.92)
-    ),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(250, 243, 243, 0.92)),
     radial-gradient(circle at 50% 35%, rgba(229, 56, 59, 0.1), transparent 40%);
 }
 
 @utility preview-stage-bg {
   background-image:
-    radial-gradient(
-      ellipse at 50% 72%,
-      rgba(229, 56, 59, 0.12),
-      transparent 38%
-    ),
-    radial-gradient(
-      ellipse at 50% 40%,
-      rgba(255, 107, 107, 0.08),
-      transparent 50%
-    ),
+    radial-gradient(ellipse at 50% 72%, rgba(229, 56, 59, 0.12), transparent 38%),
+    radial-gradient(ellipse at 50% 40%, rgba(255, 107, 107, 0.08), transparent 50%),
     linear-gradient(180deg, #ffffff 0%, #fff7f7 60%, #fdeeee 100%);
 }
 
 @utility sky-bg {
   background-image:
-    radial-gradient(
-      ellipse at 18% 30%,
-      rgba(124, 92, 255, 0.16),
-      transparent 34%
-    ),
-    radial-gradient(
-      ellipse at 80% 20%,
-      rgba(184, 255, 90, 0.1),
-      transparent 32%
-    ),
+    radial-gradient(ellipse at 18% 30%, rgba(124, 92, 255, 0.16), transparent 34%),
+    radial-gradient(ellipse at 80% 20%, rgba(184, 255, 90, 0.1), transparent 32%),
     linear-gradient(180deg, rgba(8, 13, 11, 0.12), transparent 68%);
 }
 
 @utility mound-bg {
   background-image:
-    radial-gradient(
-      ellipse at 50% 20%,
-      rgba(184, 255, 90, 0.14),
-      transparent 44%
-    ),
+    radial-gradient(ellipse at 50% 20%, rgba(184, 255, 90, 0.14), transparent 44%),
     linear-gradient(180deg, #17231b 0%, #101913 48%, #080d0b 100%);
 }
 
@@ -313,8 +262,7 @@ input:focus-visible {
   background: #e5383b;
   box-shadow: 0 0 9px rgba(229, 56, 59, 0.45);
   opacity: 0.4;
-  animation: particle-drift var(--particle-duration) ease-in-out
-    var(--particle-delay) infinite;
+  animation: particle-drift var(--particle-duration) ease-in-out var(--particle-delay) infinite;
 }
 
 .preview-sparkle {

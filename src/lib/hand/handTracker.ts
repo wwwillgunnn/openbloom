@@ -72,10 +72,7 @@ export async function createHandLandmarker() {
 /**
  * Calculate Euclidean distance between two landmarks.
  */
-function distance(
-  a: { x: number; y: number; z: number },
-  b: { x: number; y: number; z: number },
-) {
+function distance(a: { x: number; y: number; z: number }, b: { x: number; y: number; z: number }) {
   const dx = a.x - b.x;
   const dy = a.y - b.y;
   const dz = a.z - b.z;
@@ -108,27 +105,13 @@ function isFingerExtended(
 function isHandOpen(landmarks: HandLandmarkerResult["landmarks"][number]) {
   const indexOpen = isFingerExtended(landmarks[5], landmarks[6], landmarks[8]);
 
-  const middleOpen = isFingerExtended(
-    landmarks[9],
-    landmarks[10],
-    landmarks[12],
-  );
+  const middleOpen = isFingerExtended(landmarks[9], landmarks[10], landmarks[12]);
 
-  const ringOpen = isFingerExtended(
-    landmarks[13],
-    landmarks[14],
-    landmarks[16],
-  );
+  const ringOpen = isFingerExtended(landmarks[13], landmarks[14], landmarks[16]);
 
-  const pinkyOpen = isFingerExtended(
-    landmarks[17],
-    landmarks[18],
-    landmarks[20],
-  );
+  const pinkyOpen = isFingerExtended(landmarks[17], landmarks[18], landmarks[20]);
 
-  const openFingers = [indexOpen, middleOpen, ringOpen, pinkyOpen].filter(
-    Boolean,
-  ).length;
+  const openFingers = [indexOpen, middleOpen, ringOpen, pinkyOpen].filter(Boolean).length;
 
   return openFingers >= 3;
 }
@@ -146,8 +129,7 @@ export function processHandResult(result: HandLandmarkerResult): HandsState {
 
     if (!handedness) continue;
 
-    const side: HandSide =
-      handedness.categoryName.toLowerCase() === "left" ? "left" : "right";
+    const side: HandSide = handedness.categoryName.toLowerCase() === "left" ? "left" : "right";
 
     /**
      * MediaPipe landmark:

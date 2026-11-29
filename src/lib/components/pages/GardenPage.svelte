@@ -520,7 +520,11 @@
         const m = o as THREE.Mesh
         m.geometry?.dispose()
         const mat = m.material as THREE.Material | THREE.Material[] | undefined
-        Array.isArray(mat) ? mat.forEach((x) => x.dispose()) : mat?.dispose()
+        if (Array.isArray(mat)) {
+          mat.forEach((x) => x.dispose())
+        } else {
+          mat?.dispose()
+        }
       })
       glowTex.dispose()
       renderer.dispose()

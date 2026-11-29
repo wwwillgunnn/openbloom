@@ -1,6 +1,13 @@
-# OpenBloom
+<h1 align="center">OpenBloom</h1>
 
-Create a flower with hand gestures and grow a personal digital garden.
+<p align="center">
+  <a href="https://viteplus.dev"><img src="https://shieldcn.dev/badge/Vite%2B-8b5cf6.svg?logo=vite&logoColor=ffffff" alt="Vite+" /></a>
+  <a href="https://svelte.dev"><img src="https://shieldcn.dev/badge/Svelte.svg?variant=branded&amp;brand=svelte" alt="Svelte"></a>
+  <a href="https://www.typescriptlang.org"><img src="https://shieldcn.dev/badge/TypeScript-3178c6.svg?logo=typescript&logoColor=ffffff" alt="TypeScript"></a>
+  <a href="https://tailwindcss.com"><img src="https://shieldcn.dev/badge/Tailwind_CSS-38bdf8.svg?logo=tailwindcss&logoColor=ffffff" alt="Tailwind CSS"></a>
+</p>
+
+<img width="1904" height="1064" alt="garden" src="https://github.com/user-attachments/assets/944ef57e-b325-4e5b-81db-32c0d7471bc4" />
 
 ---
 
